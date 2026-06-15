@@ -1,0 +1,6 @@
+# local preview / build scratch
+_preview_*.png
+*.tmp
+
+# superseded portfolio PDF (old web-print layout); A4 version is the keeper
+Plated-by-Kopano-Portfolio.pdf

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopano McWazzer — Chef &amp; Culinary Creative</title>
+<meta name="description" content="The culinary portfolio of Kopano McWazzer — generous brunches, comfort mains and grazing boards.">
+<link rel="icon" type="image/png" href="images/mark.png">
+<link rel="apple-touch-icon" href="images/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16110D;          /* near-black warm */
+    --ink2:#211a14;         /* card on dark */
+    --paper:#F6EFE4;        /* warm cream */
+    --paper2:#EFE6D6;       /* darker cream */
+    --paper3:#E2D6C2;       /* borders */
+    --amber:#C0762B;        /* primary accent — burnt amber */
+    --amber2:#A35F1E;       /* hover */
+    --amber-dim:rgba(192,118,43,.12);
+    --text-d:#F3EBDD;       /* body on dark */
+    --text2-d:#C9BCA8;
+    --text3-d:#8a7c69;
+    --text-l:#1c150f;       /* body on light */
+    --text2-l:#473d31;
+    --text3-l:#897a66;
+    --fd:'Cormorant Garamond', Georgia, serif;  /* display */
+    --fb:'Jost', system-ui, sans-serif;          /* body */
+    --fm:'Space Grotesk', monospace;             /* labels */
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fb);background:var(--paper);color:var(--text-l);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  .label{font-family:var(--fm);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  .h-display{font-family:var(--fd);font-weight:500;line-height:.98;letter-spacing:.01em}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 28px;transition:background .4s,padding .4s,box-shadow .4s;mix-blend-mode:normal}
+  nav.scrolled{background:rgba(22,17,13,.92);backdrop-filter:blur(10px);padding:12px 28px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-mark{height:36px;width:auto;display:block}
+  .brand-txt{font-family:var(--fd);font-size:1.5rem;color:#fff;letter-spacing:.02em}
+  .brand-txt b{color:var(--amber);font-weight:500}
+  @media(max-width:520px){.brand-txt{display:none}}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-family:var(--fm);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .25s}
+  .nav-links a:hover{color:var(--amber)}
+  .nav-cta{border:1px solid rgba(255,255,255,.35);padding:9px 18px;border-radius:40px;transition:all .25s}
+  .nav-cta:hover{background:var(--amber);border-color:var(--amber);color:#fff!important}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:24px;height:2px;background:#fff;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  #hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--ink);overflow:hidden}
+  #hero .bg{position:absolute;inset:0;background:url('images/seared-steak.jpg') center/cover no-repeat;opacity:.55}
+  #hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,17,13,.95) 0%,rgba(22,17,13,.78) 45%,rgba(22,17,13,.45) 100%)}
+  #hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:80px}
+  #hero .label{margin-bottom:22px}
+  .hero-logo{width:min(420px,74vw);height:auto;margin-bottom:14px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+  .hero-name{font-size:clamp(2rem,5vw,3.4rem);color:#fff;letter-spacing:.03em;line-height:1}
+  #hero .sub{font-family:var(--fd);font-style:italic;font-size:clamp(1.3rem,3vw,2rem);color:var(--text2-d);max-width:34ch;margin-top:16px}
+  #hero .actions{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+  .btn{font-family:var(--fm);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:15px 30px;border-radius:44px;transition:all .3s;cursor:pointer;border:1px solid transparent;display:inline-block}
+  .btn-primary{background:var(--amber);color:#fff}
+  .btn-primary:hover{background:var(--amber2);transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--fm);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);writing-mode:vertical-rl}
+
+  /* ---------- SECTION FRAME ---------- */
+  section{padding:110px 0}
+  .sec-head{max-width:680px;margin-bottom:54px}
+  .sec-head .label{display:block;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+  .sec-head p{font-family:var(--fd);font-size:1.4rem;color:var(--text2-l);margin-top:16px;line-height:1.4}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+  .about-text h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:14px 0 22px}
+  .about-text p{font-size:1.05rem;color:var(--text2-l);margin-bottom:18px;max-width:52ch}
+  .about-text .fb{font-family:var(--fd);font-size:1.5rem;line-height:1.45;color:var(--text-l);font-style:italic;margin-bottom:26px}
+  .about-photo{position:relative}
+  .about-photo img{border-radius:6px;box-shadow:0 30px 60px -20px rgba(22,17,13,.45);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .about-photo .tag{position:absolute;bottom:-18px;left:-18px;background:var(--ink);color:#fff;font-family:var(--fm);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px;border-radius:4px;border-left:3px solid var(--amber)}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:80px}
+  .pillar{border-top:2px solid var(--amber);padding-top:20px}
+  .pillar h3{font-family:var(--fd);font-size:1.7rem;margin-bottom:8px}
+  .pillar p{color:var(--text2-l);font-size:.96rem}
+
+  /* ---------- WORK / GALLERY ---------- */
+  #work{background:var(--ink);color:var(--text-d)}
+  #work .sec-head h2{color:#fff}
+  #work .sec-head p{color:var(--text2-d)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+  .filter{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:40px;
+          border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--text2-d);cursor:pointer;transition:all .25s}
+  .filter:hover{border-color:var(--amber);color:#fff}
+  .filter.active{background:var(--amber);border-color:var(--amber);color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .dish{position:relative;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--ink2);
+        opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+  .dish.in{opacity:1;transform:none}
+  .dish .ph{aspect-ratio:4/5;overflow:hidden}
+  .dish img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .dish:hover img{transform:scale(1.06)}
+  .dish .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,17,13,.92) 0%,rgba(22,17,13,.1) 55%,transparent 100%);
+            display:flex;flex-direction:column;justify-content:flex-end;padding:22px;opacity:1}
+  .dish .cat{font-family:var(--fm);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+  .dish h3{font-family:var(--fd);font-size:1.55rem;color:#fff;line-height:1.05}
+  .dish .desc{font-size:.86rem;color:var(--text2-d);margin-top:8px;max-height:0;overflow:hidden;opacity:0;transition:all .45s}
+  .dish:hover .desc{max-height:120px;opacity:1}
+  .dish.hide{display:none}
+
+  /* brand tile — fills the trailing grid cell on desktop */
+  .brand-tile{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(circle at 50% 36%, #2a2017, #16110D 72%);border:1px solid rgba(192,118,43,.28)}
+  .brand-tile .bt-inner{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px}
+  .brand-tile img{width:82%;max-width:240px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.55))}
+  .brand-tile span{font-family:var(--fm);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  .brand-tile:hover{border-color:var(--amber);background:radial-gradient(circle at 50% 36%, #33271a, #16110D 72%)}
+  .brand-tile:hover img{transform:none}
+  @media(max-width:860px){.brand-tile{display:none}}
+
+  /* ---------- LIGHTBOX ---------- */
+  #lb{position:fixed;inset:0;z-index:100;background:rgba(15,11,8,.94);backdrop-filter:blur(8px);display:none;
+      align-items:center;justify-content:center;padding:30px}
+  #lb.open{display:flex}
+  .lb-inner{max-width:1000px;width:100%;display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:var(--ink2);border-radius:8px;overflow:hidden;max-height:88vh}
+  .lb-inner img{width:100%;height:100%;object-fit:cover;max-height:88vh}
+  .lb-meta{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;color:var(--text-d)}
+  .lb-meta .cat{font-family:var(--fm);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+  .lb-meta h3{font-family:var(--fd);font-size:2.6rem;color:#fff;line-height:1;margin-bottom:18px}
+  .lb-meta p{color:var(--text2-d);font-size:1.02rem}
+  .lb-close{position:absolute;top:24px;right:30px;font-size:2rem;color:#fff;cursor:pointer;line-height:1;font-family:var(--fb);opacity:.8}
+  .lb-close:hover{opacity:1;color:var(--amber)}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:2.4rem;color:#fff;cursor:pointer;opacity:.6;padding:10px 18px;user-select:none}
+  .lb-nav:hover{opacity:1;color:var(--amber)}
+  #lbPrev{left:8px}#lbNext{right:8px}
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--paper2);text-align:center}
+  #contact h2{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:18px}
+  #contact h2 em{font-style:italic;color:var(--amber)}
+  #contact p{font-family:var(--fd);font-size:1.4rem;color:var(--text2-l);max-width:46ch;margin:0 auto 36px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact-links .btn-primary{background:var(--amber)}
+  .contact-links .btn-dark{background:var(--ink);color:#fff}
+  .contact-links .btn-dark:hover{background:#000;transform:translateY(-2px)}
+  .contact-detail{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:30px;
+                  font-family:var(--fm);font-size:.78rem;letter-spacing:.06em;color:var(--text2-l)}
+  .contact-detail span{position:relative;padding-left:26px}
+  .contact-detail span::before{content:'';position:absolute;left:6px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--amber);transform:translateY(-50%)}
+  .contact-detail span:first-child{padding-left:0}
+  .contact-detail span:first-child::before{display:none}
+
+  footer{background:var(--ink);color:var(--text3-d);text-align:center;padding:34px 0;font-family:var(--fm);font-size:.72rem;letter-spacing:.12em}
+  footer span{color:var(--amber)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:860px){
+    .nav-links{position:fixed;inset:0 0 0 auto;width:74%;max-width:320px;background:var(--ink);flex-direction:column;
+               justify-content:center;gap:26px;transform:translateX(100%);transition:transform .4s;padding:40px}
+    .nav-links.open{transform:none}
+    .burger{display:flex;z-index:60}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-photo{max-width:420px}
+    .pillars{grid-template-columns:1fr;gap:18px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .lb-inner{grid-template-columns:1fr;max-height:90vh;overflow-y:auto}
+    .lb-inner img{max-height:46vh}
+    .lb-meta{padding:30px}
+    section{padding:80px 0}
+  }
+  @media(max-width:520px){
+    .grid{grid-template-columns:1fr}
+    .dish .desc{max-height:120px;opacity:1}
+  }
+
+  /* ---------- PRINT / PDF ---------- */
+  @media print{
+    @page{margin:0}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    nav,.burger,.scroll-hint,#lb,.filters{display:none!important}
+    #hero{min-height:auto;height:880px;page-break-after:always}
+    #hero .bg{opacity:.55}
+    section{padding:64px 0;page-break-inside:avoid}
+    #about{page-break-after:always}
+    .dish{opacity:1!important;transform:none!important;page-break-inside:avoid;break-inside:avoid}
+    .dish img{transform:none!important}
+    .dish .desc{max-height:none!important;opacity:1!important}
+    .grid{gap:14px}
+    #contact{page-break-before:always}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="nav">
+  <a href="#hero" class="brand"><img class="brand-mark" src="images/mark.png" alt=""><span class="brand-txt">Plated by <b>Kopano</b></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#work">The Menu</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Book / Enquire</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header id="hero">
+  <div class="bg"></div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <img class="hero-logo" src="images/logo.png" alt="Plated by Kopano">
+    <h1 class="hero-name h-display">Kopano McWazzer</h1>
+    <p class="sub">Professional chef &amp; Culinary Arts graduate — where everyday cooking meets fine-dining aesthetics.</p>
+    <div class="actions">
+      <a href="#work" class="btn btn-primary">View the menu</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="label">About</span>
+        <h2 class="h-display">Every plate<br>is a canvas.</h2>
+        <p class="fb">“Food doesn’t need to be complicated to be elevated — it simply needs intention, balance and attention to detail.”</p>
+        <p>I’m Kopano McWazzer, a professional chef and Culinary Arts graduate based in South Africa. Cooking isn’t just my profession — it’s how I express creativity, discipline and care. Every dish is rooted in technique, but inspired by everyday life, culture, and the beauty found in simple ingredients.</p>
+        <p>My style blends fine-dining principles with accessible, home-inspired cooking. I begin with understanding ingredients at their core — focusing on flavour development, texture and presentation, and placing each element on the plate with purpose.</p>
+        <p>Above all, I want to show that beautiful food isn’t reserved for restaurants. It can be created in any kitchen with patience, skill and creativity — familiar flavours, presented in a way that feels elevated and intentional.</p>
+        <p style="color:var(--text3-l);font-size:.92rem">Available for private dining, events &amp; menu collaborations across South Africa.</p>
+      </div>
+      <div class="about-photo">
+        <img src="images/steak-mash-greens.jpg" alt="Seared steak on mash with green beans and balsamic reduction">
+        <div class="tag">Plated by Kopano</div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Ingredients at their core</h3>
+        <p>Understanding every ingredient first — building flavour, texture and depth from the ground up.</p>
+      </div>
+      <div class="pillar">
+        <h3>Plating as a canvas</h3>
+        <p>Colour, height, contrast and composition arranged with purpose, so each plate tells a story.</p>
+      </div>
+      <div class="pillar">
+        <h3>Comfort meets refinement</h3>
+        <p>Familiar, soul-warming flavours presented with fine-dining intention and a designer’s eye.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WORK / MENU ========== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">The Menu</span>
+      <h2 class="h-display">A taste of the work</h2>
+      <p>A selection of dishes — tap any plate to see it up close.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="brunch">Brunch &amp; Breakfast</button>
+      <button class="filter" data-f="finedining">Fine Dining</button>
+      <button class="filter" data-f="mains">Mains &amp; Comfort</button>
+      <button class="filter" data-f="sharing">Sharing &amp; Boards</button>
+    </div>
+    <div class="grid" id="grid"><!-- dishes injected by JS --></div>
+  </div>
+</section>
+
+<!-- ========== LIGHTBOX ========== -->
+<div id="lb">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <span class="lb-nav" id="lbPrev">&#8249;</span>
+  <span class="lb-nav" id="lbNext">&#8250;</span>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-meta">
+      <span class="cat" id="lbCat"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="wrap">
+    <span class="label">Get in touch</span>
+    <h2 class="h-display">Let’s make something<br><em>delicious</em>.</h2>
+    <p>Private dining, events, menu development or collaborations — I’d love to hear what you have in mind.</p>
+    <div class="contact-links">
+      <a href="mailto:platedbykopano@gmail.com" class="btn btn-primary">Bookings &amp; enquiries</a>
+      <a href="https://instagram.com/platedbykopano" target="_blank" rel="noopener" class="btn btn-dark">Instagram</a>
+      <a href="https://www.linkedin.com/in/kopano-mcwazzer" target="_blank" rel="noopener" class="btn btn-dark">LinkedIn</a>
+      <a href="https://wa.me/27602862577" target="_blank" rel="noopener" class="btn btn-dark">WhatsApp</a>
+    </div>
+    <div class="contact-detail">
+      <span>platedbykopano@gmail.com</span>
+      <span>kopanoomcwazzer@gmail.com</span>
+      <span>+27 60 286 2577</span>
+      <span>@platedbykopano</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> Kopano McWazzer · Chef &amp; Culinary Creative · Built with <span>♥</span>
+</footer>
+
+<script>
+  /* ---------- DISH DATA ---------- */
+  const DISHES = [
+    /* ----- FINE DINING ----- */
+    {img:'seared-steak.jpg',         cat:'finedining', title:'Seared Steak & Jus',    desc:'Pink-seared steak fanned over silky mash with charred broccolini, green beans and a glossy red-wine jus.'},
+    {img:'steak-mash-greens.jpg',    cat:'finedining', title:'Steak, Mash & Greens',  desc:'Grilled steak stacked over creamy mash with green beans, micro-herbs and a balsamic reduction.'},
+    {img:'pork-belly.jpg',           cat:'finedining', title:'Glazed Pork Belly',     desc:'Glazed pork belly with roast potatoes, a poached egg, cucumber salad and herb oil.'},
+    /* ----- BRUNCH & BREAKFAST ----- */
+    {img:'breakfast-toast.jpg',      cat:'brunch',  title:'Loaded Brunch Toast',   desc:'Avocado smash on toast, soft scramble, crisped ham, vine tomato, sharp cheddar, sour cream and fresh chilli.'},
+    {img:'salmon-egg-toast.jpg',     cat:'brunch',  title:'Smoked Salmon & Egg',   desc:'Creamy scrambled egg and ribbons of smoked salmon on sourdough, with chives and cracked pepper.'},
+    {img:'berry-french-toast.jpg',   cat:'brunch',  title:'Berry French Toast',    desc:'Golden French toast with whipped cream, fresh berries and a buttery crumble.'},
+    {img:'full-breakfast.jpg',       cat:'brunch',  title:'The Weekend Plate',     desc:'Cheesy scramble, crispy bacon, sautéed mushrooms, vine tomato, avocado and toasted sourdough.'},
+    {img:'granola-bowl.jpg',         cat:'brunch',  title:'Honey Granola Bowl',    desc:'Toasted granola and creamy yoghurt with fresh strawberries, chia seeds and a ribbon of honey.'},
+    {img:'banana-granola-bowl.jpg',  cat:'brunch',  title:'Caramelised Banana Bowl',desc:'Yoghurt and granola with caramelised banana and strawberries — served with a flat white.'},
+    {img:'brunch-platter.jpg',       cat:'brunch',  title:'The Full Plate',        desc:'Soft scramble, golden potatoes, spiced chicken and seasoned beef under cheese sauce, with a crisp salad.'},
+    /* ----- MAINS & COMFORT ----- */
+    {img:'fried-chicken-parmesan.jpg',cat:'mains',  title:'Parmesan Chicken',      desc:'Golden fried chicken breast under a silky parmesan cream sauce, with roasted baby potatoes and buttered seasonal vegetables.'},
+    {img:'lamb-shanks.jpg',          cat:'mains',   title:'Braised Lamb Shanks',   desc:'Slow-braised lamb on creamy mash with roast carrots, baby onions and a rich pan gravy.'},
+    {img:'crispy-beef-linguine.jpg', cat:'mains',   title:'Crispy Beef Linguine',  desc:'Crisp-fried beef over linguine with melted cheese and a scatter of fresh parsley.'},
+    {img:'wings-combo.jpg',          cat:'mains',   title:'Flame-Grilled Wings',   desc:'Sticky flame-grilled wings with charred corn on the cob and buttery garlic bread.'},
+    {img:'fish-bake-salad.jpg',      cat:'mains',   title:'Baked Fish & Greens',   desc:'Herb-baked fish with peppers, buttery garlic bread and a feta-dressed garden salad.'},
+    {img:'chili-noodles.jpg',        cat:'mains',   title:'Creamy Chilli Noodles', desc:'Silky chilli noodles tossed with parmesan, cracked pepper and fresh herbs.'},
+    /* ----- SHARING & BOARDS ----- */
+    {img:'charcuterie-board.jpg',    cat:'sharing', title:'The Grazing Board',     desc:'A generous spread of cured meats, cheeses, fruit, nuts, biltong and preserves.'},
+    {img:'party-platter.jpg',        cat:'sharing', title:'The Party Platter',     desc:'Wings, samosas, crumbed bites, meatballs and cocktail skewers with a creamy mustard dip.'},
+    {img:'cheesy-subs.jpg',          cat:'sharing', title:'Garlic Cheese Subs',    desc:'Toasted sub rolls under bubbling cheese and garlic-herb butter, finished with a sriracha drizzle.'},
+    {img:'loaded-fries-01.jpg',      cat:'sharing', title:'Loaded Fries',          desc:'Golden fries piled with crispy bites, cheese sauce, sour cream, fresh herbs and a hit of chilli.'},
+  ];
+  const CATLABEL = {finedining:'Fine Dining', brunch:'Brunch & Breakfast', mains:'Mains & Comfort', sharing:'Sharing & Boards'};
+
+  /* ---------- RENDER GRID ---------- */
+  const grid = document.getElementById('grid');
+  DISHES.forEach((d,i)=>{
+    const el = document.createElement('div');
+    el.className = 'dish';
+    el.dataset.cat = d.cat;
+    el.dataset.i = i;
+    el.innerHTML = `
+      <div class="ph"><img src="images/${d.img}" alt="${d.title}" loading="lazy"></div>
+      <div class="ov">
+        <span class="cat">${CATLABEL[d.cat]}</span>
+        <h3>${d.title}</h3>
+        <p class="desc">${d.desc}</p>
+      </div>`;
+    el.addEventListener('click',()=>openLB(i));
+    grid.appendChild(el);
+  });
+
+  /* ---------- BRAND TILE (fills the trailing grid cell on desktop) ---------- */
+  const tile = document.createElement('a');
+  tile.href = '#contact';
+  tile.className = 'dish brand-tile';
+  tile.innerHTML = `<div class="bt-inner"><img src="images/logo.png" alt="Plated by Kopano"><span>Bookings &amp; enquiries &rarr;</span></div>`;
+  grid.appendChild(tile);
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const io = new IntersectionObserver((ents)=>{
+    ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.dish').forEach((el,i)=>{ el.style.transitionDelay=(i%3)*0.08+'s'; io.observe(el); });
+
+  /* ---------- FILTER ---------- */
+  document.getElementById('filters').addEventListener('click',e=>{
+    if(!e.target.classList.contains('filter')) return;
+    document.querySelectorAll('.filter').forEach(f=>f.classList.remove('active'));
+    e.target.classList.add('active');
+    const f = e.target.dataset.f;
+    document.querySelectorAll('.dish').forEach(el=>{
+      el.classList.toggle('hide', !(f==='all'||el.dataset.cat===f));
+    });
+  });
+
+  /* ---------- LIGHTBOX ---------- */
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'),
+        lbCat=document.getElementById('lbCat'), lbTitle=document.getElementById('lbTitle'),
+        lbDesc=document.getElementById('lbDesc');
+  let cur=0;
+  function openLB(i){ cur=i; paint(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeLB(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function paint(){ const d=DISHES[cur]; lbImg.src='images/'+d.img; lbImg.alt=d.title;
+    lbCat.textContent=CATLABEL[d.cat]; lbTitle.textContent=d.title; lbDesc.textContent=d.desc; }
+  function step(n){ cur=(cur+n+DISHES.length)%DISHES.length; paint(); }
+  document.getElementById('lbClose').onclick=closeLB;
+  document.getElementById('lbNext').onclick=()=>step(1);
+  document.getElementById('lbPrev').onclick=()=>step(-1);
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+  document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')closeLB(); if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); });
+
+  /* ---------- NAV ---------- */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'), links=document.getElementById('navLinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

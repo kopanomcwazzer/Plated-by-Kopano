@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plated by Kopano — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16110D; --ink2:#211a14; --paper:#F6EFE4; --paper2:#EFE6D6; --paper3:#E2D6C2;
+    --amber:#C0762B; --amber2:#A35F1E; --text-d:#F3EBDD; --text2-d:#C9BCA8; --text3-d:#8a7c69;
+    --text-l:#1c150f; --text2-l:#473d31; --text3-l:#897a66;
+    --fd:'Cormorant Garamond',Georgia,serif; --fb:'Jost',system-ui,sans-serif; --fm:'Space Grotesk',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page { size:A4; margin:15mm 14mm }
+  @page edge { size:A4; margin:0 }
+  html,body{background:#cfc7b8;font-family:var(--fb);color:var(--text-l)}
+  img{display:block;max-width:100%}
+
+  /* full-bleed designed pages */
+  .sheet{ page:edge; position:relative; width:210mm; height:297mm; overflow:hidden; page-break-after:always; }
+  .label{font-family:var(--fm);font-size:8.5pt;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  .hd{font-family:var(--fd);font-weight:500;line-height:1.0}
+
+  /* ---------- COVER ---------- */
+  .cover{background:var(--ink);color:var(--text-d)}
+  .cover .bg{position:absolute;inset:0;background:url('images/seared-steak.jpg') center/cover no-repeat;opacity:.42}
+  .cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,13,.72),rgba(22,17,13,.55) 45%,rgba(22,17,13,.92))}
+  .cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30mm 24mm}
+  .cover .logo{width:120mm;margin-bottom:6mm;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+  .cover h1{font-family:var(--fd);font-weight:500;font-size:34pt;color:#fff;letter-spacing:.04em;line-height:1}
+  .cover .rule{width:34mm;height:1.5px;background:var(--amber);margin:7mm auto}
+  .cover .role{font-family:var(--fm);font-size:9pt;letter-spacing:.26em;text-transform:uppercase;color:var(--text2-d)}
+  .cover .tag{font-family:var(--fd);font-style:italic;font-size:17pt;color:var(--text-d);max-width:130mm;margin-top:10mm;line-height:1.4}
+  .cover .foot{position:absolute;left:0;right:0;bottom:16mm;text-align:center;font-family:var(--fm);font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--text3-d)}
+  .cover .foot b{color:var(--amber);font-weight:500}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);padding:22mm 20mm}
+  .about h2{font-size:30pt;margin:5mm 0 6mm;color:var(--text-l)}
+  .about .quote{font-family:var(--fd);font-style:italic;font-size:15pt;line-height:1.4;color:var(--amber2);margin-bottom:8mm;max-width:150mm}
+  .about-grid{display:flex;gap:12mm;align-items:flex-start}
+  .about-col p{font-size:10.5pt;line-height:1.6;color:var(--text2-l);margin-bottom:4mm;max-width:95mm}
+  .about-photo{width:62mm;flex:0 0 62mm}
+  .about-photo img{width:62mm;height:78mm;object-fit:cover;border-radius:3px;box-shadow:0 8mm 16mm -8mm rgba(22,17,13,.5)}
+  .about-photo .cap{font-family:var(--fm);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--text3-l);margin-top:3mm;text-align:center}
+  .pillars{display:flex;gap:8mm;margin-top:12mm}
+  .pillar{flex:1;border-top:1.5px solid var(--amber);padding-top:4mm}
+  .pillar h3{font-family:var(--fd);font-size:14pt;margin-bottom:2mm;color:var(--text-l)}
+  .pillar p{font-size:9pt;line-height:1.45;color:var(--text2-l)}
+
+  /* ---------- MENU (flowing) ---------- */
+  .menu-intro{page-break-before:always;padding-top:2mm;margin-bottom:7mm}
+  .menu-intro h2{font-size:30pt;margin:4mm 0 2mm}
+  .menu-intro p{font-family:var(--fd);font-style:italic;font-size:13pt;color:var(--text2-l)}
+  .cat-head{break-after:avoid;display:flex;align-items:center;gap:5mm;margin:7mm 0 5mm}
+  .cat-head span{font-family:var(--fm);font-size:9pt;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:var(--amber);padding:2mm 4mm;border-radius:2px;white-space:nowrap}
+  .cat-head .line{flex:1;height:1px;background:var(--paper3)}
+  .cards{font-size:0}
+  .card{display:inline-block;width:49%;vertical-align:top;break-inside:avoid;margin-bottom:6mm}
+  .card:nth-child(odd){margin-right:2%}
+  .card .ph{width:100%;height:54mm;overflow:hidden;border-radius:3px;background:var(--paper2)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .nm{font-family:var(--fd);font-weight:600;font-size:14pt;line-height:1.05;margin:3mm 0 1.5mm;color:var(--text-l)}
+  .card .ds{font-size:8.6pt;line-height:1.45;color:var(--text2-l)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:var(--text-d)}
+  .contact .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30mm 24mm}
+  .contact .mark{width:48mm;margin-bottom:8mm}
+  .contact h2{font-family:var(--fd);font-weight:500;font-size:30pt;color:#fff;line-height:1.05;margin-bottom:4mm}
+  .contact h2 em{font-style:italic;color:var(--amber)}
+  .contact .sub{font-family:var(--fd);font-size:14pt;color:var(--text2-d);max-width:120mm;margin-bottom:12mm;line-height:1.4}
+  .contact .details{display:flex;flex-direction:column;gap:3mm;font-family:var(--fm);font-size:10pt;letter-spacing:.06em;color:var(--text-d)}
+  .contact .details b{color:var(--amber);font-weight:500;display:inline-block;width:34mm;text-align:right;margin-right:6mm}
+  .contact .foot{position:absolute;left:0;right:0;bottom:16mm;text-align:center;font-family:var(--fm);font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--text3-d)}
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<section class="sheet cover">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="inner">
+    <img class="logo" src="images/logo.png" alt="Plated by Kopano">
+    <h1>Kopano McWazzer</h1>
+    <div class="rule"></div>
+    <div class="role">Professional Chef · Culinary Arts Graduate</div>
+    <p class="tag">Where everyday cooking meets fine-dining aesthetics.</p>
+  </div>
+  <div class="foot">Portfolio · South Africa · <b>@platedbykopano</b></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="sheet about">
+  <span class="label">About</span>
+  <h2 class="hd">Every plate is a canvas.</h2>
+  <p class="quote">“Food doesn’t need to be complicated to be elevated — it simply needs intention, balance and attention to detail.”</p>
+  <div class="about-grid">
+    <div class="about-col">
+      <p>I’m Kopano McWazzer, a professional chef and Culinary Arts graduate based in South Africa. Cooking isn’t just my profession — it’s how I express creativity, discipline and care. Every dish is rooted in technique, but inspired by everyday life, culture, and the beauty found in simple ingredients.</p>
+      <p>My style blends fine-dining principles with accessible, home-inspired cooking. I begin with understanding ingredients at their core — focusing on flavour development, texture and presentation, and placing each element on the plate with purpose.</p>
+      <p>Above all, I want to show that beautiful food isn’t reserved for restaurants. It can be created in any kitchen with patience, skill and creativity — familiar flavours, presented in a way that feels elevated and intentional.</p>
+    </div>
+    <div class="about-photo">
+      <img src="images/steak-mash-greens.jpg" alt="Plated steak">
+      <div class="cap">Plated by Kopano</div>
+    </div>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><h3>Ingredients at their core</h3><p>Understanding every ingredient first — building flavour, texture and depth from the ground up.</p></div>
+    <div class="pillar"><h3>Plating as a canvas</h3><p>Colour, height, contrast and composition arranged with purpose, so each plate tells a story.</p></div>
+    <div class="pillar"><h3>Comfort meets refinement</h3><p>Familiar, soul-warming flavours presented with fine-dining intention and a designer’s eye.</p></div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<div class="menu-intro">
+  <span class="label">The Menu</span>
+  <h2 class="hd">A taste of the work</h2>
+  <p>A selection of dishes, from fine-dining plates to generous sharing boards.</p>
+</div>
+
+<div class="cat-head"><span>Fine Dining</span><div class="line"></div></div>
+<div class="cards">
+  <div class="card"><div class="ph"><img src="images/seared-steak.jpg"></div><div class="nm">Seared Steak &amp; Jus</div><div class="ds">Pink-seared steak fanned over silky mash with charred broccolini, green beans and a glossy red-wine jus.</div></div>
+  <div class="card"><div class="ph"><img src="images/steak-mash-greens.jpg"></div><div class="nm">Steak, Mash &amp; Greens</div><div class="ds">Grilled steak stacked over creamy mash with green beans, micro-herbs and a balsamic reduction.</div></div>
+  <div class="card"><div class="ph"><img src="images/pork-belly.jpg"></div><div class="nm">Glazed Pork Belly</div><div class="ds">Glazed pork belly with roast potatoes, a poached egg, cucumber salad and herb oil.</div></div>
+</div>
+
+<div class="cat-head"><span>Brunch &amp; Breakfast</span><div class="line"></div></div>
+<div class="cards">
+  <div class="card"><div class="ph"><img src="images/breakfast-toast.jpg"></div><div class="nm">Loaded Brunch Toast</div><div class="ds">Avocado smash on toast, soft scramble, crisped ham, vine tomato, sharp cheddar, sour cream and fresh chilli.</div></div>
+  <div class="card"><div class="ph"><img src="images/salmon-egg-toast.jpg"></div><div class="nm">Smoked Salmon &amp; Egg</div><div class="ds">Creamy scrambled egg and ribbons of smoked salmon on sourdough, with chives and cracked pepper.</div></div>
+  <div class="card"><div class="ph"><img src="images/berry-french-toast.jpg"></div><div class="nm">Berry French Toast</div><div class="ds">Golden French toast with whipped cream, fresh berries and a buttery crumble.</div></div>
+  <div class="card"><div class="ph"><img src="images/full-breakfast.jpg"></div><div class="nm">The Weekend Plate</div><div class="ds">Cheesy scramble, crispy bacon, sautéed mushrooms, vine tomato, avocado and toasted sourdough.</div></div>
+  <div class="card"><div class="ph"><img src="images/granola-bowl.jpg"></div><div class="nm">Honey Granola Bowl</div><div class="ds">Toasted granola and creamy yoghurt with fresh strawberries, chia seeds and a ribbon of honey.</div></div>
+  <div class="card"><div class="ph"><img src="images/banana-granola-bowl.jpg"></div><div class="nm">Caramelised Banana Bowl</div><div class="ds">Yoghurt and granola with caramelised banana and strawberries — served with a flat white.</div></div>
+  <div class="card"><div class="ph"><img src="images/brunch-platter.jpg"></div><div class="nm">The Full Plate</div><div class="ds">Soft scramble, golden potatoes, spiced chicken and seasoned beef under cheese sauce, with a crisp salad.</div></div>
+</div>
+
+<div class="cat-head"><span>Mains &amp; Comfort</span><div class="line"></div></div>
+<div class="cards">
+  <div class="card"><div class="ph"><img src="images/fried-chicken-parmesan.jpg"></div><div class="nm">Parmesan Chicken</div><div class="ds">Golden fried chicken breast under a silky parmesan cream sauce, with roasted baby potatoes and buttered seasonal vegetables.</div></div>
+  <div class="card"><div class="ph"><img src="images/lamb-shanks.jpg"></div><div class="nm">Braised Lamb Shanks</div><div class="ds">Slow-braised lamb on creamy mash with roast carrots, baby onions and a rich pan gravy.</div></div>
+  <div class="card"><div class="ph"><img src="images/crispy-beef-linguine.jpg"></div><div class="nm">Crispy Beef Linguine</div><div class="ds">Crisp-fried beef over linguine with melted cheese and a scatter of fresh parsley.</div></div>
+  <div class="card"><div class="ph"><img src="images/wings-combo.jpg"></div><div class="nm">Flame-Grilled Wings</div><div class="ds">Sticky flame-grilled wings with charred corn on the cob and buttery garlic bread.</div></div>
+  <div class="card"><div class="ph"><img src="images/fish-bake-salad.jpg"></div><div class="nm">Baked Fish &amp; Greens</div><div class="ds">Herb-baked fish with peppers, buttery garlic bread and a feta-dressed garden salad.</div></div>
+  <div class="card"><div class="ph"><img src="images/chili-noodles.jpg"></div><div class="nm">Creamy Chilli Noodles</div><div class="ds">Silky chilli noodles tossed with parmesan, cracked pepper and fresh herbs.</div></div>
+</div>
+
+<div class="cat-head"><span>Sharing &amp; Boards</span><div class="line"></div></div>
+<div class="cards">
+  <div class="card"><div class="ph"><img src="images/charcuterie-board.jpg"></div><div class="nm">The Grazing Board</div><div class="ds">A generous spread of cured meats, cheeses, fruit, nuts, biltong and preserves.</div></div>
+  <div class="card"><div class="ph"><img src="images/party-platter.jpg"></div><div class="nm">The Party Platter</div><div class="ds">Wings, samosas, crumbed bites, meatballs and cocktail skewers with a creamy mustard dip.</div></div>
+  <div class="card"><div class="ph"><img src="images/cheesy-subs.jpg"></div><div class="nm">Garlic Cheese Subs</div><div class="ds">Toasted sub rolls under bubbling cheese and garlic-herb butter, finished with a sriracha drizzle.</div></div>
+  <div class="card"><div class="ph"><img src="images/loaded-fries-01.jpg"></div><div class="nm">Loaded Fries</div><div class="ds">Golden fries piled with crispy bites, cheese sauce, sour cream, fresh herbs and a hit of chilli.</div></div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section class="sheet contact" style="page-break-before:always;page-break-after:auto">
+  <div class="inner">
+    <img class="mark" src="images/mark.png" alt="">
+    <h2 class="hd">Let’s make something <em>delicious</em>.</h2>
+    <p class="sub">Private dining, events, menu development or collaborations — I’d love to hear what you have in mind.</p>
+    <div class="details">
+      <div><b>Email</b>platedbykopano@gmail.com</div>
+      <div><b>Email</b>kopanoomcwazzer@gmail.com</div>
+      <div><b>Phone</b>+27 60 286 2577</div>
+      <div><b>Instagram</b>@platedbykopano</div>
+      <div><b>LinkedIn</b>/in/kopano-mcwazzer</div>
+    </div>
+  </div>
+  <div class="foot">Plated by Kopano · Kopano McWazzer · South Africa</div>
+</section>
+
+</body>
+</html>

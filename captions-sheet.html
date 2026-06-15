@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plated by Kopano — Social Captions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16110D; --paper:#F6EFE4; --paper2:#EFE6D6; --paper3:#E2D6C2;
+    --amber:#C0762B; --amber2:#A35F1E; --text2:#473d31; --text3:#897a66;
+    --fd:'Cormorant Garamond',Georgia,serif; --fb:'Jost',system-ui,sans-serif; --fm:'Space Grotesk',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm 13mm}
+  body{font-family:var(--fb);background:var(--paper);color:var(--ink);line-height:1.4;font-size:10px}
+
+  .head{text-align:center;margin-bottom:14px}
+  .head img{height:90px;width:auto;margin:0 auto 6px}
+  .head .title{font-family:var(--fd);font-size:26px;font-weight:600;letter-spacing:.01em}
+  .head .sub{font-family:var(--fm);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-top:4px}
+
+  .band{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px}
+  .band div{height:74px;border-radius:4px;background-size:cover;background-position:center}
+
+  .intro{font-family:var(--fd);font-style:italic;font-size:13px;color:var(--text2);text-align:center;margin-bottom:16px;line-height:1.35}
+
+  .cols{column-count:2;column-gap:18px}
+  .cat{font-family:var(--fm);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--amber);
+       padding:4px 9px;border-radius:3px;display:block;margin:0 0 8px;break-after:avoid}
+  .cat.first{margin-top:0}
+  .dish{break-inside:avoid;margin-bottom:11px}
+  .dish .nm{font-family:var(--fd);font-weight:600;font-size:13px;line-height:1;margin-bottom:2px}
+  .dish .cap{font-size:9.5px;color:var(--ink);margin-bottom:3px}
+  .dish .tags{font-family:var(--fm);font-size:7.3px;color:var(--amber2);line-height:1.45;word-spacing:.5px}
+
+  .foot{margin-top:16px;border-top:1px solid var(--paper3);padding-top:9px;text-align:center;
+        font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+  .foot b{color:var(--amber)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <img src="images/logo.png" alt="Plated by Kopano">
+    <div class="title">Social Captions</div>
+    <div class="sub">Ready-to-post · Instagram &amp; Facebook</div>
+  </div>
+
+  <div class="band">
+    <div style="background-image:url('images/seared-steak.jpg')"></div>
+    <div style="background-image:url('images/breakfast-toast.jpg')"></div>
+    <div style="background-image:url('images/charcuterie-board.jpg')"></div>
+    <div style="background-image:url('images/berry-french-toast.jpg')"></div>
+  </div>
+
+  <p class="intro">“I treat every plate as a canvas — where colour, height, contrast and composition come together to tell a story.”</p>
+
+  <div class="cols">
+    <span class="cat first">Fine Dining</span>
+    <div class="dish"><div class="nm">Seared Steak &amp; Jus</div><div class="cap">A proper steak doesn't need much — just heat, patience and a glossy red-wine jus. Pink in the middle, every time. 🥩</div><div class="tags">#PlatedByKopano #SteakNight #FineDining #ChefLife #SearedToPerfection #FoodPlating #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Steak, Mash &amp; Greens</div><div class="cap">Height, contrast, a swoosh of balsamic — comfort food, plated like a restaurant. Home cooking meets fine dining. ✨</div><div class="tags">#PlatedByKopano #PlatingPerfection #FineDining #SteakLovers #FoodStyling #ChefsOfInstagram #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Glazed Pork Belly</div><div class="cap">Crisp edges, that sticky glaze, a soft poached egg and a fresh cucumber salad to cut through it all. Balance on a plate. 🍳</div><div class="tags">#PlatedByKopano #PorkBelly #FineDining #FoodPlating #ChefLife #BalanceOnAPlate #SouthAfricanChef</div></div>
+
+    <span class="cat">Brunch &amp; Breakfast</span>
+    <div class="dish"><div class="nm">Loaded Brunch Toast</div><div class="cap">Why have one topping when you can have all of them? Avo smash, soft scramble, crisped ham, cheddar, sour cream and a chilli kick. 🔥</div><div class="tags">#PlatedByKopano #BrunchGoals #LoadedToast #BreakfastOfChampions #BrunchTime #FoodArt #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Smoked Salmon &amp; Egg</div><div class="cap">Slow mornings deserve this. Creamy scramble, ribbons of smoked salmon and chives on sourdough. Simple, elevated. 🐟</div><div class="tags">#PlatedByKopano #SmokedSalmon #BrunchLover #EggsAllDay #SimpleButElevated #FoodPlating #BrunchGoals</div></div>
+    <div class="dish"><div class="nm">Berry French Toast</div><div class="cap">Golden, fluffy, a little crunch of crumble and a pile of fresh berries. Weekend in a plate. 🍓</div><div class="tags">#PlatedByKopano #FrenchToast #SweetTooth #BrunchTime #BreakfastGoals #DessertForBreakfast #FoodArt</div></div>
+    <div class="dish"><div class="nm">The Weekend Plate</div><div class="cap">The full works — cheesy scramble, crispy bacon, mushrooms, tomato, avo and toasted sourdough. No rush, no shortcuts. 🍳</div><div class="tags">#PlatedByKopano #BigBreakfast #WeekendVibes #BrunchGoals #FryUp #ChefLife #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Honey Granola Bowl</div><div class="cap">Crunchy granola, creamy yoghurt, strawberries, chia and a ribbon of honey. Proof that healthy can look this good. 🍯</div><div class="tags">#PlatedByKopano #GranolaBowl #HealthyEats #BreakfastBowl #EatTheRainbow #FoodStyling #BrunchGoals</div></div>
+    <div class="dish"><div class="nm">Caramelised Banana Bowl</div><div class="cap">Caramelised banana, granola, strawberries and a flat white on the side. The kind of breakfast worth waking up for. ☕</div><div class="tags">#PlatedByKopano #BreakfastBowl #CaramelisedBanana #MorningRitual #CoffeeAndBreakfast #HealthyEats #BrunchTime</div></div>
+    <div class="dish"><div class="nm">The Full Plate</div><div class="cap">Soft scramble, golden potatoes, spiced chicken and seasoned beef under a blanket of cheese sauce. Brunch with an appetite. 🧀</div><div class="tags">#PlatedByKopano #BrunchPlate #LoadedPlate #CheeseSauce #BreakfastGoals #ComfortFood #SouthAfricanChef</div></div>
+
+    <span class="cat">Mains &amp; Comfort</span>
+    <div class="dish"><div class="nm">Parmesan Chicken</div><div class="cap">Crispy on the outside, juicy inside, blanketed in a silky parmesan cream sauce — with roasted potatoes and buttery veg to round it off. 🧀🍗</div><div class="tags">#PlatedByKopano #ParmesanChicken #ChickenDinner #ComfortFood #CreamSauce #ChefLife #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Braised Lamb Shanks</div><div class="cap">Hours of slow braising, falling-off-the-bone lamb, creamy mash and a rich pan gravy. Patience tastes like this. 🐑</div><div class="tags">#PlatedByKopano #LambShank #SlowCooked #ComfortFood #FallOffTheBone #SundayLunch #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Crispy Beef Linguine</div><div class="cap">Crispy beef, silky linguine, melted cheese and fresh parsley. Texture is everything. 🍝</div><div class="tags">#PlatedByKopano #PastaNight #CrispyBeef #Linguine #ComfortFood #PastaLovers #ChefLife</div></div>
+    <div class="dish"><div class="nm">Flame-Grilled Wings</div><div class="cap">Sticky, charred, finger-licking wings with corn on the cob and buttery garlic bread. Backyard energy, plated with care. 🍗</div><div class="tags">#PlatedByKopano #ChickenWings #FlameGrilled #BraaiVibes #WingsNight #ComfortFood #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Baked Fish &amp; Greens</div><div class="cap">Herb-baked fish, buttery garlic bread and a feta-dressed garden salad. Fresh, hearty, honest. 🐟</div><div class="tags">#PlatedByKopano #BakedFish #SeafoodLover #FreshAndHearty #GardenSalad #HomeCooking #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Creamy Chilli Noodles</div><div class="cap">15 minutes, one bowl, big flavour. Creamy, a little spicy, loaded with parmesan and fresh herbs. 🌶️</div><div class="tags">#PlatedByKopano #NoodleBowl #ChilliNoodles #QuickEats #ComfortInABowl #SpicyFood #Foodie</div></div>
+
+    <span class="cat">Sharing &amp; Boards</span>
+    <div class="dish"><div class="nm">The Grazing Board</div><div class="cap">A little bit of everything — cured meats, cheeses, fruit, nuts, biltong and preserves. Built for good company. 🍇</div><div class="tags">#PlatedByKopano #GrazingBoard #CharcuterieBoard #SharingIsCaring #BoardGoals #EntertainingAtHome #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">The Party Platter</div><div class="cap">Wings, samosas, crumbed bites, meatballs and skewers with a creamy mustard dip. The centre of every table. 🎉</div><div class="tags">#PlatedByKopano #PartyPlatter #SnackBoard #FingerFood #PartyFood #SharingPlatter #SouthAfricanChef</div></div>
+    <div class="dish"><div class="nm">Garlic Cheese Subs</div><div class="cap">Toasted rolls, bubbling cheese, garlic-herb butter and a sriracha drizzle. Comfort food, no apologies. 🧄</div><div class="tags">#PlatedByKopano #CheesySubs #GarlicBread #ComfortFood #CheesePull #SnackGoals #Foodie</div></div>
+    <div class="dish"><div class="nm">Loaded Fries</div><div class="cap">Golden fries piled with crispy bites, cheese sauce, sour cream, herbs and chilli. Sharing optional. 🍟</div><div class="tags">#PlatedByKopano #LoadedFries #FriesLover #CheesyFries #SnackTime #ComfortFood #StreetFood</div></div>
+  </div>
+
+  <div class="foot">📍 South Africa · Bookings <b>platedbykopano@gmail.com</b> · IG <b>@platedbykopano</b> · +27 60 286 2577</div>
+</body>
+</html>
